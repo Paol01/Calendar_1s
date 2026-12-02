@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piano sessione invernale</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#101a3a;--mute:#5d6a8c;--line:#d5dbea;--A:#d93a2e;--G:#ee8a1c;--F:#8b909a;--ok:#2f8f5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1437;--card:#142050;--ink:#eaeefc;--mute:#9aa8d4;--line:#26346e;--A:#ff6b5e;--G:#ffa545;--F:#aeb3bd;--ok:#6fd49b}}
+:root[data-theme="dark"]{--bg:#0b1437;--card:#142050;--ink:#eaeefc;--mute:#9aa8d4;--line:#26346e;--A:#ff6b5e;--G:#ffa545;--F:#aeb3bd;--ok:#6fd49b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;font-weight:800;margin:4px 0 14px}
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ex div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.ex svg{width:100%;max-width:110px;display:block;margin:0 auto 4px}
+.ex b{display:block;color:var(--c)}
+.ex small{color:var(--mute)}
+.tabs{display:flex;gap:6px;margin:18px 0 10px}
+.tabs button{flex:1;font:inherit;font-weight:600;padding:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,.cell:focus-visible{outline:2px solid var(--A);outline-offset:2px}
+.wk{margin:16px 0 6px;font-weight:800}
+.wk small{display:block;font-weight:400;color:var(--mute)}
+.hd,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hd{color:var(--mute);font-size:.8rem;text-align:center;margin-top:4px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:72px;padding:4px;cursor:pointer;overflow:hidden}
+.cell.out{background:transparent;border-style:dashed;opacity:.35;cursor:default}
+.cell.today{border:2px solid var(--A)}
+.cell.sel{box-shadow:0 0 0 2px var(--ink)}
+.cell.past{opacity:.6}
+.cell.ex{border-left:5px solid var(--c)}
+.cell.off{background:transparent}
+.n{font-weight:800;font-size:.85rem;display:block;margin-bottom:2px}
+.it{display:flex;align-items:center;gap:2px;font-size:.62rem;font-weight:700;color:var(--c);margin-top:2px}
+.it input{width:13px;height:13px;margin:0;flex:none;accent-color:var(--ok)}
+.it.done span{text-decoration:line-through;opacity:.55}
+@media(min-width:600px){.it{font-size:.78rem;gap:4px}.it input{width:16px;height:16px}.cell{min-height:92px;padding:6px}}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px;margin:8px 0}
+.panel h2{margin:0;font-size:1.3rem}
+.panel .goal{color:var(--mute);margin:2px 0 10px;font-size:.9rem}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.row input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+.row .tag{font-weight:800;min-width:42px;color:var(--c)}
+.row input[type=text]{flex:1;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row.done input[type=text]{text-decoration:line-through;opacity:.6}
+.row button,.add button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.row select{font:inherit;padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.empty{color:var(--mute);font-style:italic;padding:6px 0}
+label.t{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer}
+label.t input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+label.t.done span{text-decoration:line-through;color:var(--mute)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.sec h2{margin:0 0 4px;font-size:1.1rem;color:var(--c)}
+.sy{display:flex;gap:10px;align-items:center;margin:-6px 0 12px;color:var(--mute);font-size:.85rem}
+.sy button,#syp button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+#syp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.9rem}
+#syp input{font:inherit;width:100%;padding:6px 8px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Sessione invernale 2027</h1>
+<div class="sy"><button id="sy">Sincronizzazione</button><span id="sst"></span></div>
+<div id="syp" hidden><p>Per usare la pagina su più dispositivi: su GitHub vai in Settings, Developer settings, Personal access tokens (classic), crea un token con <b>solo</b> il permesso <b>gist</b> e incollalo qui, su ogni dispositivo. I progressi vengono salvati in un gist privato.</p><input type="password" id="tk" placeholder="Token GitHub" autocomplete="off"><button id="tks">Salva e sincronizza</button> <button id="tkx">Disconnetti</button></div>
+<div class="ex" id="ex"></div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" id="t1">Calendario</button>
+<button role="tab" aria-selected="false" id="t2">Argomenti</button>
+</div>
+<section id="p1"></section>
+<section id="p2" hidden></section>
+</main>
+<script>
+var COL={A:"var(--A)",G:"var(--G)",F:"var(--F)"},NAME={A:"AM1",G:"GAL",F:"FDI"};
+var EX={"2027-01-13":["A","AM1"],"2027-01-20":["G","GAL"],"2027-01-29":["F","FDI"],"2027-02-02":["A","AM1 (2° appello)"],"2027-02-08":["G","GAL (2° appello)"],"2027-02-17":["F","FDI (2° appello)"]};
+var OFF={"2026-12-23":1,"2026-12-24":1,"2026-12-25":1,"2026-12-26":1,"2026-12-30":1,"2026-12-31":1,"2027-01-01":1,"2027-01-02":1};
+var WEEKS={"2026-11-30":"Obiettivo: GAL lezioni 6-7 · AM1 dimostrazioni 1-6 · FDI ricorsione","2026-12-07":"Obiettivo: GAL lezioni 7 bis-9 · AM1 dimostrazioni 7-12 · FDI liste concatenate","2026-12-14":"Obiettivo: GAL lezioni 10-12 bis · AM1 dimostrazioni 13-17 · FDI file e argc/argv","2026-12-21":"Buffer: recupera ciò che è rimasto indietro (23 dic libero)","2026-12-28":"AM1 dimostrazioni 18-28 e GAL lezioni 8-10 con teoremi *"};
+var TOP={A:["Dim. 1 · √2 irrazionale","Dim. 2 · Bernoulli","Dim. 3 · de Moivre","Dim. 4 · Radici n-esime","Dim. 5 · Unicità del limite","Dim. 6 · Convergente ⇒ limitata","Dim. 7 · Permanenza del segno","Dim. 8 · Due carabinieri","Dim. 9 · Successioni monotone","Dim. 10 · Condizione necessaria serie","Dim. 11 · Confronto serie","Dim. 12 · Confronto asintotico","Dim. 13 · Criterio del rapporto","Dim. 14 · Assoluta ⇒ semplice","Dim. 15 · Esistenza degli zeri","Dim. 16 · Valori intermedi","Dim. 17 · Weierstrass","Dim. 18 · Derivabile ⇒ continua","Dim. 19 · Derivabilità = differenziabilità","Dim. 20 · Fermat","Dim. 21 · Rolle","Dim. 22 · Lagrange","Dim. 23 · Test di monotonia e funzioni costanti","Dim. 24 · Taylor con resto di Peano","Dim. 25 · Struttura integrale indefinito","Dim. 26 · Media integrale","Dim. 27 · Teoremi fondamentali del calcolo","Dim. 28 · Confronto integrali impropri","Esercizi: derivate e studio di funzione","Esercizi: Taylor e limiti","Esercizi: integrali"],
+G:["Lez. 6 · Rango, indipendenza lineare","Lez. 7 · Rette e piani","Lez. 7 bis · Ortogonalità, sottospazi","Lez. 8 · Somme di sottospazi, Grassmann","Lez. 9 · Determinanti","Lez. 10 · Autovalori e diagonalizzazione","Lez. 11 · Spazi euclidei","Lez. 12 · Matrici ortogonali, teorema spettrale","Teor. * unicità inversa e invertibilità","Teor. * invertibilità del prodotto","Teor. * linearità della composta","Teor. * controimmagini","Teor. * cambio di base","Teor. * vettori ortogonali","Teor. * formula di Grassmann","Teor. * determinanti di matrici simili","Teor. * diagonalizzabilità di un endomorfismo","Teor. * tipi di autovalore","Teor. * invarianza del polinomio caratteristico","Teor. * Pitagora e Carnot","Teor. * coordinate su base ortogonale","Esercizi: sistemi e matrici","Esercizi: autovalori e diagonalizzazione"],
+F:["B2C2 e overflow","IEEE 754","C-string a mano","Matrici e struct","Puntatori e record di attivazione","Ricorsione su vettori","Ricorsione su liste","malloc/free","Liste concatenate","File (fopen, fscanf, fgets)","argc/argv","Tema d’esame 1","Tema d’esame 2","Tema d’esame 3","Tema d’esame 4","Tema d’esame 5"]};
+
+function blocks(k,dow){
+ if(OFF[k])return [];
+ var x=EX[k];if(x)return [[x[0],"Esame "+x[1]+" — in bocca al lupo"]];
+ if(k<="2026-12-22"){
+  var T={1:[["G","Videolezioni e appunti nuovi (3h)"],["F","Codice col compilatore (1,5h)"]],
+   2:[["G","Recupero lezioni (3,5h)"],["A","Dimostrazioni + esercizi (3,5h)"]],
+   3:[["F","Codice col compilatore (1h)"]],
+   4:[["A","Ore 6-10: dimostrazioni o esercizi"],["G","Sera: teoremi con asterisco (2h)"],["F","Sera: codice (2h)"]],
+   5:[["G","Ore 6-10: lezioni nuove"],["F","Sera: codice o tema d’esame (1,5h)"]],
+   6:[["A","Esercizi derivate, Taylor, integrali (4h)"]],
+   0:[["G","Esercizi GAL e ripasso (4h)"]]};
+  return T[dow];}
+ if(k<="2026-12-29")return [["A","Dimostrazioni 18-28 (3h)"],["G","Teoria lezioni 8-10 e teoremi * (2,5h)"],["F","Sera: codice (1h)"]];
+ if(k<="2027-01-04")return [["G","Lezioni 11-12 e teoremi * (3h)"],["A","Esercizi (2,5h)"],["F","Sera: codice (1h)"]];
+ if(k=="2027-01-05")return [["G","Punto di controllo: sei in pari fino alla lez. 12 bis? Se no, punta all’8 febbraio"],["A","Tema d’esame completo (3h)"]];
+ if(k<="2027-01-11")return [["A","Tema d’esame (2h) + dimostrazioni a voce (1h)"],["G","Esercizi e teoremi * (2,5h)"],["F","Sera: codice (1h)"]];
+ if(k=="2027-01-12")return [["A","Ripasso leggero, poi riposo"]];
+ if(k=="2027-01-14")return [["G","Ripartenza: lezioni 6-9 (4h)"]];
+ if(k<="2027-01-18")return [["G","Teoremi * a voce e esercizi (5h)"],["F","Sera: codice (1h)"]];
+ if(k=="2027-01-19")return [["G","Ripasso leggero, poi riposo"]];
+ if(k=="2027-01-21")return [["F","Temi d’esame FDI (3h)"]];
+ if(k<="2027-01-27")return [["F","Temi d’esame: compilatore, poi su carta (4h)"]];
+ if(k=="2027-01-28")return [["F","Ripasso leggero, poi riposo"]];
+ if(k<="2027-02-01")return [["A","Ripasso mirato e temi (4h)"]];
+ if(k<="2027-02-07")return [["G","Teoremi * ed esercizi (4h)"]];
+ return [["F","Temi d’esame FDI (4h)"]];
+}
+
+var MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],GG=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+var S={t:{},d:{},o:{},w:{}};
+try{var L=JSON.parse(localStorage.getItem("sess27"));if(L){S=L;S.t=S.t||{};S.d=S.d||{};S.o=S.o||{}}}catch(e){}
+function save(){S.ts=Date.now();try{localStorage.setItem("sess27",JSON.stringify(S))}catch(e){}push()}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function D(k){return new Date(k+"T12:00:00")}
+function items(k){if(!S.o[k]){S.o[k]=(blocks(k,D(k).getDay())||[]).map(function(b,j){return {m:b[0],t:b[1],d:S.d[k+"|"+j]?1:0}})}return S.o[k]}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+var today=iso(new Date()),START="2026-12-03",END="2027-02-17",p1=document.getElementById("p1");
+var sel=(today>=START&&today<=END)?today:START;
+function weekGoal(m){var g=WEEKS[iso(m)];return g||""}
+function render(){
+ p1.textContent="";
+ var hd=el("div","hd");["lun","mar","mer","gio","ven","sab","dom"].forEach(function(x){hd.appendChild(el("div","",x))});p1.appendChild(hd);
+ var m=new Date(2026,10,30);
+ while(iso(m)<=END){
+  var e=new Date(m);e.setDate(e.getDate()+6);
+  var h=el("div","wk","Settimana dal "+m.getDate()+" "+MESI[m.getMonth()]+" al "+e.getDate()+" "+MESI[e.getMonth()]),g=weekGoal(m);
+  if(g)h.appendChild(el("small","",g));p1.appendChild(h);
+  var gr=el("div","grid"),hasSel=false,x=new Date(m);
+  for(var i=0;i<7;i++){
+   var k=iso(x),c;
+   if(k<START||k>END){c=el("div","cell out")}
+   else{
+    var ex=EX[k],its=items(k);
+    c=el("div","cell"+(k==today?" today":"")+(k<today?" past":"")+(k==sel?" sel":"")+(ex?" ex":"")+(OFF[k]?" off":""));
+    c.tabIndex=0;c.setAttribute("role","button");
+    if(ex)c.style.setProperty("--c",COL[ex[0]]);
+    c.appendChild(el("span","n",x.getDate()+(x.getDate()==1?" "+MESI[x.getMonth()].slice(0,3):"")));
+    its.forEach(function(it,j){
+     var r=el("div","it"+(it.d?" done":"")),cb=el("input");cb.type="checkbox";cb.checked=!!it.d;cb.setAttribute("aria-label","Fatto");
+     r.style.setProperty("--c",COL[it.m]);
+     cb.onclick=function(ev){ev.stopPropagation()};
+     cb.onchange=function(){it.d=cb.checked?1:0;save();stats();render()};
+     r.appendChild(cb);r.appendChild(el("span","",NAME[it.m]));c.appendChild(r)});
+    (function(kk){c.onclick=function(){sel=kk;render()};c.onkeydown=function(ev){if(ev.key=="Enter"||ev.key==" "){ev.preventDefault();sel=kk;render()}}})(k);
+    if(k==sel)hasSel=true}
+   gr.appendChild(c);x.setDate(x.getDate()+1)}
+  p1.appendChild(gr);
+  if(hasSel)p1.appendChild(panel(m));
+  m.setDate(m.getDate()+7)}
+ var pn=document.getElementById("panel");if(pn&&window._go){pn.scrollIntoView({block:"nearest"});window._go=0}
+}
+function panel(m){
+ var k=sel,its=items(k),d=D(k),p=el("div","panel");p.id="panel";
+ p.appendChild(el("h2","",(k==today?"Oggi · ":"")+GG[d.getDay()]+" "+d.getDate()+" "+MESI[d.getMonth()]));
+ p.appendChild(el("div","goal",weekGoal(m)||"Modifica, aggiungi o elimina gli obiettivi del giorno"));
+ if(!its.length)p.appendChild(el("div","empty","Nessun obiettivo: giorno libero. Aggiungine uno se vuoi."));
+ its.forEach(function(it,j){
+  var r=el("div","row"+(it.d?" done":"")),cb=el("input");cb.type="checkbox";cb.checked=!!it.d;
+  cb.onchange=function(){it.d=cb.checked?1:0;save();stats();render()};
+  var tg=el("span","tag",NAME[it.m]);tg.style.setProperty("--c",COL[it.m]);
+  var ti=el("input");ti.type="text";ti.value=it.t;ti.setAttribute("aria-label","Obiettivo");
+  ti.onchange=function(){it.t=ti.value;save()};
+  var db=el("button","","✕");db.setAttribute("aria-label","Elimina obiettivo");
+  db.onclick=function(){its.splice(j,1);save();render()};
+  r.appendChild(cb);r.appendChild(tg);r.appendChild(ti);r.appendChild(db);p.appendChild(r)});
+ var a=el("div","row add"),se=el("select");
+ ["A","G","F"].forEach(function(c){var o=el("option","",NAME[c]);o.value=c;se.appendChild(o)});
+ var ni=el("input");ni.type="text";ni.placeholder="Nuovo obiettivo";
+ var ab=el("button","","Aggiungi");
+ ab.onclick=function(){if(!ni.value.trim())return;its.push({m:se.value,t:ni.value.trim(),d:0});save();render()};
+ a.appendChild(se);a.appendChild(ni);a.appendChild(ab);p.appendChild(a);
+ return p}
+function donut(c,pct){return '<svg viewBox="0 0 36 36" role="img" aria-label="'+NAME[c]+' '+pct+'%"><circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--line)" stroke-width="4.5"/><circle cx="18" cy="18" r="15.9155" fill="none" stroke="'+COL[c]+'" stroke-width="4.5" stroke-dasharray="'+pct+' '+(100-pct)+'" transform="rotate(-90 18 18)"/><text x="18" y="20.6" text-anchor="middle" font-size="8" font-weight="800" fill="var(--ink)">'+pct+'%</text></svg>'}
+function stats(){
+ var ex=document.getElementById("ex");ex.textContent="";
+ [["A","2027-01-13","13 gen"],["G","2027-01-20","20 gen"],["F","2027-01-29","29 gen"]].forEach(function(r){
+  var c=r[0],n=0;TOP[c].forEach(function(_,i){if(S.t[c+i])n++});
+  var pct=Math.round(100*n/TOP[c].length),days=Math.ceil((new Date(r[1]+"T08:00:00")-new Date())/864e5);
+  var b=el("div");b.style.setProperty("--c",COL[c]);
+  b.innerHTML=donut(c,pct);
+  b.appendChild(el("b","",NAME[c]));b.appendChild(el("small","",r[2]+(days>=0?" · tra "+days+" g":"")));ex.appendChild(b)})}
+var p2=document.getElementById("p2");
+function buildP2(){p2.textContent="";["A","G","F"].forEach(function(c){
+ var s=el("div","sec");s.style.setProperty("--c",COL[c]);s.appendChild(el("h2","",NAME[c]));
+ TOP[c].forEach(function(t,i){
+  var k=c+i,l=el("label","t"+(S.t[k]?" done":"")),cb=el("input");cb.type="checkbox";cb.checked=!!S.t[k];
+  cb.onchange=function(){if(cb.checked)S.t[k]=1;else delete S.t[k];l.className="t"+(cb.checked?" done":"");save();stats()};
+  l.appendChild(cb);l.appendChild(el("span","",t));s.appendChild(l)});
+ p2.appendChild(s)})}
+buildP2();
+function tab(n){p1.hidden=n!=1;p2.hidden=n!=2;document.getElementById("t1").setAttribute("aria-selected",n==1);document.getElementById("t2").setAttribute("aria-selected",n==2)}
+document.getElementById("t1").onclick=function(){tab(1)};document.getElementById("t2").onclick=function(){tab(2)};
+var API="https://api.github.com",TK=null,GID=null,pushT=null,FN="sessione-2027.json";
+try{TK=localStorage.getItem("sess27_tok");GID=localStorage.getItem("sess27_gid")}catch(e){}
+function status(m){document.getElementById("sst").textContent=m}
+function gh(path,opt){opt=opt||{};opt.headers={"Authorization":"Bearer "+TK,"Accept":"application/vnd.github+json","Content-Type":"application/json"};return fetch(API+path,opt).then(function(r){if(!r.ok)throw new Error("GitHub "+r.status);return r.json()})}
+function findGist(){
+ if(GID)return Promise.resolve(GID);
+ return gh("/gists?per_page=100").then(function(l){
+  var g=l.filter(function(x){return x.files&&x.files[FN]})[0];
+  if(g)return g.id;
+  var f={};f[FN]={content:JSON.stringify(S)};
+  return gh("/gists",{method:"POST",body:JSON.stringify({description:"Piano sessione 2027",public:false,files:f})}).then(function(c){return c.id})
+ }).then(function(id){GID=id;try{localStorage.setItem("sess27_gid",id)}catch(e){}return id})}
+function pull(){
+ if(!TK)return;status("Sincronizzazione…");
+ findGist().then(function(id){return gh("/gists/"+id)}).then(function(g){
+  var f=g.files&&g.files[FN],r=null;
+  try{r=JSON.parse(f.content)}catch(e){}
+  if(r&&(r.ts||0)>(S.ts||0)){S=r;S.t=S.t||{};S.d=S.d||{};S.o=S.o||{};try{localStorage.setItem("sess27",JSON.stringify(S))}catch(e){}buildP2();stats();render();status("Aggiornato da GitHub")}
+  else push(true)
+ }).catch(function(e){status("Errore: "+e.message)})}
+function push(now){
+ if(!TK)return;clearTimeout(pushT);
+ pushT=setTimeout(function(){
+  findGist().then(function(id){var f={};f[FN]={content:JSON.stringify(S)};return gh("/gists/"+id,{method:"PATCH",body:JSON.stringify({files:f})})}).then(function(){status("Sincronizzato")}).catch(function(e){status("Errore: "+e.message)})},now?0:1500)}
+document.getElementById("sy").onclick=function(){var p=document.getElementById("syp");p.hidden=!p.hidden};
+document.getElementById("tks").onclick=function(){var v=document.getElementById("tk").value.trim();if(!v)return;TK=v;try{localStorage.setItem("sess27_tok",v)}catch(e){}document.getElementById("tk").value="";document.getElementById("syp").hidden=true;pull()};
+document.getElementById("tkx").onclick=function(){TK=null;GID=null;try{localStorage.removeItem("sess27_tok");localStorage.removeItem("sess27_gid")}catch(e){}status("Sincronizzazione disattivata")};
+document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
+stats();render();if(TK)pull();
+var tc=document.querySelector(".cell.today");if(tc)setTimeout(function(){tc.scrollIntoView({block:"center"})},60);
+</script>
+</body>
+</html>
